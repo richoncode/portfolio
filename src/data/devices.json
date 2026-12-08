@@ -106,9 +106,9 @@
         "confirm": false,
         "bullets": [
           "Later automotive platform: Engineering Manager and Architect. Managed a 15-engineer international team and merged the Redmond and Japan development groups into one team.",
-          "Deliveries of the developer-facing automotive UI/HMI APIs included Ford Sync, BMW, Citroën, DaimlerChrysler, Fiat, Honda, Hyundai, Kia, Nissan, Toyota, and Volvo. Shipped 3 CTP releases to customers in 2009 and guided technical negotiations with customers in Japan.",
+          "Deliveries of the developer-facing automotive UI/HMI APIs included Ford Sync, BMW, Citroën, DaimlerChrysler, Fiat, Honda, Hyundai, Kia, Nissan, Toyota, and Volvo. Shipped 3 CTP releases to customers and guided technical negotiations with customers in Japan.",
           {
-            "text": "Clarion AutoPC (1998–2002) is recorded as individual-contributor UI framework work. Org leadership for that product is not in the resume. Confirm with Richard.",
+            "text": "Clarion AutoPC is recorded as individual-contributor UI framework work. Org leadership for that product is not in the resume. Confirm with Richard.",
             "confirm": true
           }
         ]
