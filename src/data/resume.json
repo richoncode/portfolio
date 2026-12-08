@@ -8,14 +8,14 @@
     "version": "1.0",
     "intro": [
       {
-        "text": "As a proven developer, I have successfully shipped over 20 products using C++, with additional projects in C#, Unity 3D, and Java, encompassing areas such as embedded systems, IoT, and cloud computing. My technical proficiency is complemented by a strong patent portfolio that includes more than 20 patents in consumer device technology, natural interaction, and complex 3D game engine architecture, underscoring my capability to deliver pioneering and strategic solutions in technology development.",
+        "text": "As a proven developer, I have successfully shipped over 20 products using C++, with additional projects in C#, Unity 3D, and Java, encompassing areas such as embedded systems, IoT, and cloud computing. My technical proficiency is complemented by a strong patent portfolio that includes 37 US patents in consumer device technology, natural interaction, and complex 3D game engine architecture, underscoring my capability to deliver pioneering and strategic solutions in technology development.",
         "tags": [
           "engineering",
           "zero-to-one"
         ]
       },
       {
-        "text": "My development background is extensive, with a deep understanding of algorithms, design patterns, and multiple programming languages. I have focused for 25+ years on C++ and have significant experience in Python, Swift, & C#. I have pioneered 9 version-1 devices and numerous non-device products, achieving substantial market adoption. My work in AI and machine learning has spanned estimation, prediction, and advanced neural network applications, including DNNs, CNNs, DCGANs, and time-series analysis with LSTMs.",
+        "text": "My development background is extensive, with a deep understanding of algorithms, design patterns, and multiple programming languages. I have deep experience in C++ and significant experience in Python, Swift, & C#. I have pioneered 9 version-1 devices and numerous non-device products, achieving substantial market adoption. My work in AI and machine learning has spanned estimation, prediction, and advanced neural network applications, including DNNs, CNNs, DCGANs, and time-series analysis with LSTMs.",
         "tags": [
           "engineering",
           "ai",
@@ -23,13 +23,13 @@
         ]
       },
       {
-        "text": "Throughout my career, I have held pivotal management roles, from leading small teams of three developers to directing groups of up to 70. My leadership tenure includes 16 years in engineering management from Manager to Vice President, during which I developed a robust methodology in change management, team building, and performance coaching. This experience has enabled me to foster a bottom-up culture in engineering that emphasizes mission-driven results and consistently yields high year-over-year developer retention rates.",
+        "text": "Throughout my career, I have held pivotal management roles, from leading small teams of three developers to directing groups of up to 70. In engineering management, from Manager to Vice President, I developed a robust methodology in change management, team building, and performance coaching. This experience has enabled me to foster a bottom-up culture in engineering that emphasizes mission-driven results and consistently yields high year-over-year developer retention rates.",
         "tags": [
           "management"
         ]
       },
       {
-        "text": "I have extensive experience with desktop, mobile, and cloud platforms in technical environments, having contributed to 5 major cloud-based products over 9 years. My architectural expertise includes systems design, reliability, and maintainability across various platforms, from embedded systems to cloud infrastructure.",
+        "text": "I have extensive experience with desktop, mobile, and cloud platforms in technical environments, having contributed to 5 major cloud-based products. My architectural expertise includes systems design, reliability, and maintainability across various platforms, from embedded systems to cloud infrastructure.",
         "tags": [
           "engineering"
         ]
@@ -65,7 +65,7 @@
         ]
       },
       {
-        "text": "Primarily focused on top performing VisionOS volumetric spatial sports experiences for the past 2 years. With zero team growth, I have been able to focus most of the time on developing the performance-critical platform components. These include real-time graphics streaming, rendering, caching, and developer acceleration tools. I have been deeply immersed in Swift, SwiftUI, RealityKit, and Instruments in addition to building tools to track down specific performance and reliability challenges on the VisionOS platform.",
+        "text": "I focus on high-performing visionOS volumetric spatial sports experiences, developing the performance-critical platform components. These include real-time graphics streaming, rendering, caching, and developer acceleration tools. I have been deeply immersed in Swift, SwiftUI, RealityKit, and Instruments in addition to building tools to track down specific performance and reliability challenges on the VisionOS platform.",
         "tags": [
           "spatial",
           "engineering",
@@ -138,14 +138,14 @@
         ]
       },
       {
-        "text": "10+ years software development on 5 spatial computing frameworks (Kinect, Daqri, MagicLeap, Niantic, Quintar)",
+        "text": "Software development on 5 spatial computing frameworks (Kinect, Daqri, MagicLeap, Niantic, Quintar)",
         "tags": [
           "spatial",
           "apple"
         ]
       },
       {
-        "text": "10+ years software development in 5 UX frameworks API's (Windows Automotive, WPF, Windows Phone XAML, Daqri, Magic Leap)",
+        "text": "Software development in 5 UX frameworks API's (Windows Automotive, WPF, Windows Phone XAML, Daqri, Magic Leap)",
         "tags": [
           "engineering",
           "apple"
@@ -175,9 +175,9 @@
       }
     ],
     "summary": [
-      "16 years in engineering management from Manager to Vice President",
+      "Engineering management from Manager to Vice President, managing managers (leads and architects)",
       "Led teams ranging from 3 to 70 engineers with high year-over-year developer retention",
-      "Contributed to 5 major cloud-based products over 9 years",
+      "Contributed to 5 major cloud-based products",
       "Architectural expertise across embedded systems to cloud infrastructure",
       "Passionate about machine learning and scalable, ubiquitous computing"
     ]
@@ -185,8 +185,8 @@
   "learning": {
     "certifications": [
       {
-        "id": "cert-wa3zti",
-        "title": "Licensed amateur radio operator (WA3ZTI)",
+        "id": "cert-amateur-radio",
+        "title": "Amateur radio (KA3ZMV)",
         "issuer": "FCC",
         "tags": [
           "engineering"
@@ -3043,7 +3043,7 @@
             },
             {
               "id": "ms2-auto-a5",
-              "text": "Guided technical negotiations with customers in Japan. Successfully shipped 3 CTP releases to customers in 2009.",
+              "text": "Guided technical negotiations with customers in Japan. Successfully shipped 3 CTP releases to customers.",
               "tags": {
                 "type": [
                   "technical-management"

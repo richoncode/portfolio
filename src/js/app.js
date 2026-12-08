@@ -276,7 +276,6 @@ async function init() {
     }
     renderProfile();
     renderIntro();
-    renderOldIntro();
     renderFilters();
     renderTimeline();
     initTabs();
@@ -334,13 +333,6 @@ const INTRO_FILTERS = [
 let introActiveFilters = new Set();
 let currentIntroRole = 'spatial-ai';
 
-function versionArchive(tag, bodyHtml) {
-  return `
-    <details class="version-archive">
-      <summary>Previous version — copy tag: <code>${escapeHtml(tag)}</code></summary>
-      <div class="version-archive-body">${bodyHtml}</div>
-    </details>`;
-}
 
 function renderIntro() {
   const container = document.getElementById('intro-content');
@@ -400,38 +392,19 @@ function renderIntro() {
     `;
   }
 
-  const letterArchive = currentIntroRole === 'ai-builder'
-    ? versionArchive(
-        'portfolio-intro/ai-builder@v0',
-        `<div class="intro-letter"><p>Content for AI Builder coming soon...</p></div>`
-      )
-    : '';
 
   container.innerHTML = `
     <div class="intro-expertise-summary">
       <p>${escapeHtml(expertiseSummary)}</p>
     </div>
-    <p class="intro-archive-hint">Expand the Previous version block under AI-Native Builder to compare; cite the code tag when asking to restore.</p>
     <div class="intro-role-selector">
       <div class="learn-filter-bar">${roleButtons}</div>
     </div>
     ${letterHtml}
-    ${letterArchive}
   `;
 
   if (!container._introRoleListenerAttached) {
     container.addEventListener('click', e => {
-      const archiveTag = e.target.closest('.version-archive code');
-      if (archiveTag) {
-        const range = document.createRange();
-        range.selectNodeContents(archiveTag);
-        const sel = window.getSelection();
-        sel.removeAllRanges();
-        sel.addRange(range);
-        e.preventDefault();
-        e.stopPropagation();
-        return;
-      }
       const btn = e.target.closest('.intro-role-chip');
       if (!btn) return;
       currentIntroRole = btn.dataset.role;
@@ -441,50 +414,6 @@ function renderIntro() {
   }
 }
 
-function renderOldIntro() {
-  const paras = resumeData.profile.intro || [];
-  const container = document.getElementById('old-intro-content');
-
-  // Attach delegated listener once
-  if (!container._introListenerAttached) {
-    container.addEventListener('click', e => {
-      const btn = e.target.closest('.intro-filter-chip');
-      if (!btn) return;
-      const tag = btn.dataset.tag;
-      if (introActiveFilters.has(tag)) introActiveFilters.delete(tag);
-      else introActiveFilters.add(tag);
-      renderIntro();
-    });
-    container._introListenerAttached = true;
-  }
-
-  const getText = p => typeof p === 'string' ? p : p.text;
-
-  const chips = INTRO_FILTERS.map(f => `
-    <button class="learn-filter-chip intro-filter-chip${introActiveFilters.has(f.id) ? ' learn-filter-chip--active' : ''}"
-            data-tag="${f.id}">${escapeHtml(f.label)}</button>`).join('');
-
-  const activeTags = Array.from(introActiveFilters);
-  const filtered = activeTags.length === 0
-    ? paras
-    : paras.filter(p => p.tags && p.tags.some(t => activeTags.includes(t)));
-
-  const countLabel = activeTags.length > 0
-    ? `<span class="learn-cert-count">${filtered.length} of ${paras.length}</span>` : '';
-
-  const tagLabel = tag => INTRO_FILTERS.find(f => f.id === tag)?.label || tag;
-
-  container.innerHTML = `
-    <div class="learn-filter-bar intro-filter-bar">${chips}${countLabel}</div>
-    ${filtered.map(p => {
-      const tags = (typeof p === 'string' ? [] : p.tags || []);
-      const tagBadges = tags.map(t => `<span class="intro-tag-badge">${escapeHtml(tagLabel(t))}</span>`).join('');
-      return `<div class="intro-para-block">
-        <p class="intro-para">${escapeHtml(getText(p))}</p>
-        ${tagBadges ? `<div class="intro-tag-row">${tagBadges}</div>` : ''}
-      </div>`;
-    }).join('')}`;
-}
 
 // ─── Filters ──────────────────────────────────────────────────────────────────
 
@@ -701,7 +630,7 @@ function renderTimeline() {
 
     if (!expVisible) return;
 
-    const dateStr = formatDateSpan(exp);
+    const dateStr = publicDateSpan(exp);
     const location = exp.location ? `<span class="experience-meta">${escapeHtml(exp.location)}</span>` : '';
 
     html += `
@@ -812,6 +741,24 @@ function isCurrent(item) {
   // even when a duplicate index omits the `current` flag.
   const label = `${item.company || ''} ${item.title || ''}`;
   return (item.endDate == null || item.endDate === '') && /quintar/i.test(label);
+}
+
+// Age-signal rule (Richard, 2026-12-07): show dates only for work that reaches into
+// the last ~15 years. Earlier roles and projects stay listed, undated.
+const DATE_CUTOFF = '2011-01';
+
+function isRecentSpan(item) {
+  const start = item.startDate || item.date || '';
+  if (start) return start >= DATE_CUTOFF;
+  if (item.yearsLabel) {
+    const years = String(item.yearsLabel).match(/\d{4}/g) || [];
+    return !years.length || years[0] >= DATE_CUTOFF.slice(0, 4);
+  }
+  return true;
+}
+
+function publicDateSpan(item) {
+  return isRecentSpan(item) ? formatDateSpan(item) : '';
 }
 
 function formatDateSpan(item) {
@@ -929,7 +876,7 @@ function updateSortIndicators() {
   });
 }
 
-const VALID_TABS = new Set(['intro','old-intro','experience','timeline','projects','devices','patents','research','learning','reading','skills']);
+const VALID_TABS = new Set(['intro','experience','timeline','projects','devices','patents','research','learning','reading','skills']);
 
 function switchTab(name, pushState = true) {
   if (!VALID_TABS.has(name)) name = 'intro';
@@ -940,8 +887,6 @@ function switchTab(name, pushState = true) {
   if (pushState) history.pushState(null, '', `#${name}`);
   if (name === 'intro' && !document.getElementById('intro-content').innerHTML)
     renderIntro();
-  if (name === 'old-intro' && !document.getElementById('old-intro-content').innerHTML)
-    renderOldIntro();
   if (name === 'timeline' && !document.getElementById('career-timeline').innerHTML)
     renderCareerTimeline();
   if (name === 'projects' && !document.getElementById('projects-content').innerHTML)
@@ -1020,7 +965,7 @@ function renderCareerTimeline() {
       .join('');
 
     // Dates
-    const dateStr = formatDateSpan(exp);
+    const dateStr = publicDateSpan(exp);
 
     // Location
     const locationHtml = exp.location
@@ -1166,7 +1111,7 @@ function renderDevices() {
           <h2 class="device-name">${escapeHtml(device.name)}</h2>
           <div class="device-meta">
             <span class="device-company">${escapeHtml(device.company || '')}</span>
-            <span class="device-years">${escapeHtml(device.yearsLabel || '')}</span>
+            ${isRecentSpan(device) && device.yearsLabel ? `<span class="device-years">${escapeHtml(device.yearsLabel)}</span>` : ''}
           </div>
           ${device.role ? `<div class="device-role">${escapeHtml(device.role)}</div>` : ''}
           ${device.id === 'daqri-xr-smart-helmet' ? daqriRetroLinkHtml(true) : ''}
@@ -1208,7 +1153,7 @@ function renderProjects() {
     }
 
     const itemsHtml = sortByDate(section.items, p => p.startDate || p.date, tabSortNewestFirst.projects).map(p => {
-      const dateStr = formatDateSpan(p);
+      const dateStr = publicDateSpan(p);
       
       const tagHtml = (state.showProjectTags && p.tags) 
         ? `<div class="tags-container" style="margin-top: 0.5rem; display: flex; flex-wrap: wrap; gap: 0.4rem;">
@@ -1313,9 +1258,11 @@ function renderLearning() {
     : certifications.filter(c => c.tags && c.tags.some(t => learnActiveFilters.has(t)));
 
   const certsHtml = sortByDate(filtered, c => c.completedDate || c.date, tabSortNewestFirst.learning).map(c => {
+    // Age-signal rule: drop the course-edition year some course titles carry, e.g. "(2017)".
+    const certTitle = String(c.title || '').replace(/\s*\((?:19|20)\d\d\)/g, '');
     const titleEl = c.url
-      ? `<a class="learn-cert-title" href="${c.url}" target="_blank" rel="noopener">${escapeHtml(c.title)}</a>`
-      : `<span class="learn-cert-title">${escapeHtml(c.title)}</span>`;
+      ? `<a class="learn-cert-title" href="${c.url}" target="_blank" rel="noopener">${escapeHtml(certTitle)}</a>`
+      : `<span class="learn-cert-title">${escapeHtml(certTitle)}</span>`;
     const metaParts = [];
     if (c.author) metaParts.push(`<span class="learn-cert-author">${escapeHtml(c.author)}</span>`);
     if (c.duration) metaParts.push(`<span class="learn-cert-dur">${escapeHtml(c.duration)}</span>`);
@@ -1323,8 +1270,6 @@ function renderLearning() {
       ? `<a class="learn-issuer-badge" href="${c.url}" target="_blank" rel="noopener">${escapeHtml(c.issuer)}</a>`
       : `<span class="learn-issuer-badge">${escapeHtml(c.issuer)}</span>`;
     metaParts.push(issuerEl);
-    const certDate = formatDate(c.completedDate || c.date);
-    if (certDate) metaParts.push(`<span class="learn-date">${certDate}</span>`);
     return `
       <div class="learn-cert-row">
         ${titleEl}
@@ -1340,6 +1285,7 @@ function renderLearning() {
     const dateStr = v.startDate
       ? (end ? `${formatDate(v.startDate)} – ${end}` : formatDate(v.startDate))
       : formatDate(v.date);
+    const volDateHtml = isRecentSpan(v) && dateStr ? `<span class="learn-date">${dateStr}</span>` : '';
     const org = escapeHtml(v.organization || v.org || '');
     const orgEl = v.url
       ? `<a class="learn-card-title" href="${escapeHtml(v.url)}" target="_blank" rel="noopener">${org}</a>`
@@ -1348,7 +1294,7 @@ function renderLearning() {
       <div class="learn-card">
         <div class="learn-card-header">
           ${orgEl}
-          <span class="learn-date">${dateStr}</span>
+          ${volDateHtml}
         </div>
         <div class="learn-card-role">${escapeHtml(v.role)}</div>
         ${v.description ? `<p class="learn-card-desc">${escapeHtml(v.description)}</p>` : ''}
@@ -1517,7 +1463,7 @@ function renderPatents() {
     <div class="patent-group">
       <h2 class="patent-group-title">${escapeHtml(g.group)}</h2>
       ${g.inventions.map(p => {
-        const nums = p.numbers.map(n => `<span class="patent-num">${escapeHtml(n)}</span>`).join('');
+        const nums = p.numbers.map(n => `<span class="patent-num">${escapeHtml(n.replace(/\s*\((?:filed\s*)?\d{4}\)/, ''))}</span>`).join('');
         return `
         <div class="patent-card" data-id="${p.id}">
           <div class="patent-header">
