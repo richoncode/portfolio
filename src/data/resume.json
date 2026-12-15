@@ -3929,6 +3929,44 @@
       "summary": "**Senior Director of Lightship ARDK** — on-time launch at AWE winning **Best-in-Show AR**, +75% developer engagement, and 70% faster builds — **AR developer-platform** leadership at scale (iOS/Android/Unity). Leads and architects reported to him."
     },
     {
+      "id": "imvizar",
+      "company": "Imvizar",
+      "location": "Dublin, Ireland (part-time)",
+      "startDate": "2021-09",
+      "endDate": null,
+      "current": true,
+      "summary": "**Spatial Computing Advisor** (part-time) on engineering and product strategy for Imvizar, a Dublin AR studio, and its AI-first spatial storytelling product, **Lureo**. Guidance on architecture, product direction, and hiring. The company met its staffing, product, and fundraising milestones, and Lureo won **Best in Show** at UnitedXR.",
+      "roles": [
+        {
+          "id": "imvizar-advisor",
+          "title": "Spatial Computing Advisor",
+          "roleTypes": [
+            "technical-management"
+          ],
+          "achievements": [
+            {
+              "id": "imvizar-advisory",
+              "text": "Advise on engineering and product strategy, architecture, and hiring for an AR studio and its AI-first spatial storytelling product, Lureo (Best in Show, UnitedXR).",
+              "tags": {
+                "type": [
+                  "technical-management"
+                ],
+                "domain": [
+                  "architecture",
+                  "product",
+                  "spatial-computing",
+                  "mentoring"
+                ],
+                "technologies": [],
+                "customers": [],
+                "hasMetric": false
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "quintar",
       "company": "Quintar, Inc",
       "location": "Santa Clara, California",
